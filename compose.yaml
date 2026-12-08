@@ -73,7 +73,7 @@ services:
     depends_on:
     - rabbitmq
   frontend:
-    image: joindevops/rontend:1.0.0 # docker build -t joindevops/frontend:1.0.0 .
+    image: joindevops/frontend:1.0.0 # docker build -t joindevops/frontend:1.0.0 .
     container_name: frontend
     build: ./frontend
     ports: # -p 80:80
