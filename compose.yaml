@@ -1,13 +1,13 @@
 services:
   mongodb:
-    image: mongodb:1.0.0 # docker build -t mongodb:1.0.0 .
+    image: joindevops/mongodb:1.0.0 # docker build -t mongodb:1.0.0 .
     build: ./mongodb # Dockerfile exists in this root folder ./mongodb
     container_name: mongodb # --name mongodb
     volumes:
     - mongodb-data:/data/db
   catalogue:
     build: ./catalogue
-    image: catalogue:1.0.0
+    image: joindevops/catalogue:1.0.0
     container_name: catalogue
     depends_on:
     - mongodb
@@ -17,7 +17,7 @@ services:
     volumes:
     - redis-data:/data
   user:
-    image: user:1.0.0
+    image: joindevops/user:1.0.0
     build: ./user
     container_name: user
     depends_on:
@@ -25,7 +25,7 @@ services:
     - mongodb
   cart:
     build: ./cart
-    image: cart:1.0.0
+    image: joindevops/cart:1.0.0
     container_name: cart
     environment:
       REDIS_HOST: "redis"
@@ -33,7 +33,7 @@ services:
       CATALOGUE_PORT: "8080"
   mysql:
     build: ./mysql
-    image: mysql:1.0.0
+    image: joindevops/mysql:1.0.0
     container_name: mysql
     environment:
       MYSQL_ROOT_PASSWORD: "RoboShop@1"
@@ -42,7 +42,7 @@ services:
   shipping:
     build: ./shipping
     container_name: shipping
-    image: shipping:1.0.0
+    image: joindevops/shipping:1.0.0
     environment:
       CART_ENDPOINT: "cart:8080"
       DB_HOST: "mysql"
@@ -59,7 +59,7 @@ services:
     volumes:
     - rabbitmq-data:/var/lib/rabbitmq
   payment:
-    image: payment:1.0.0
+    image: joindevops/payment:1.0.0
     container_name: payment
     build: ./payment
     environment:
@@ -73,7 +73,7 @@ services:
     depends_on:
     - rabbitmq
   frontend:
-    image: frontend:1.0.0
+    image: joindevops/rontend:1.0.0 # docker build -t joindevops/frontend:1.0.0 .
     container_name: frontend
     build: ./frontend
     ports: # -p 80:80
